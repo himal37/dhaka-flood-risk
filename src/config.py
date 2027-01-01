@@ -14,7 +14,7 @@ CELL = 80                                            # metres, for the model
 YEARS = range(2016, 2024)                            # years with yearly building maps
 
 WET, PERMANENT = 5, 75                               # % of clear satellite views with water
-FLOOD_MAPS = {                                       # four ways to say "this land floods"
+FLOOD_MAPS = {                                       # four definitions of flood land
     "landsat_5": "Wet in 5% or more of Landsat views",
     "landsat_1": "Wet in 1% or more of Landsat views",
     "google": "Google flood history, high class",

@@ -1,4 +1,4 @@
-"""Question 3: can land features show which places flood? Models tested on hidden places."""
+"""Flood models from height and distance to water, tested with random and spatial cross-validation."""
 import json
 
 import numpy as np
@@ -36,7 +36,7 @@ def load():
 
 
 def block_interval(y, p, block, times=500):
-    """95% range of the AUC, drawing whole blocks again and again."""
+    """95% range of the AUC, from a block bootstrap."""
     rng, groups = np.random.default_rng(SEED), [np.flatnonzero(block == b) for b in np.unique(block)]
     out = []
     for _ in range(times):

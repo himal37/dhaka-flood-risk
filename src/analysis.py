@@ -1,4 +1,4 @@
-"""Questions 1 and 2: building on flood land from 2016 to 2023, and how many people live on it."""
+"""Built-up area on flood land from 2016 to 2023, and the population living on it."""
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -34,7 +34,7 @@ def growth(L, areas):
     add(f"{MAIN}, buildings counted only when more than half sure", L[MAIN], cut=0.5)
     pd.DataFrame(rows).round(4).to_csv(RESULTS / "building_on_flood_land.csv", index=False)
 
-    # Is flood land built on as readily as other land that is still open?
+    # new building as a share of land that was still open
     first, last = ((L[f"built{a}"] + L[f"built{b}"]) / 2 for a, b in ((2016, 2017), (2022, 2023)))
     free, still_open = 1 - first, city & (first < 0.1)
     pace = {m: {"share_of_unbuilt_land": free[city & L[m]].sum() / free[city].sum(), "open_flood_land_built": (last - first)[still_open & L[m]].mean(),

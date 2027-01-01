@@ -1,4 +1,4 @@
-"""Question 4: do the flood maps point to the streets that news reports call waterlogged after heavy rain?"""
+"""Compare the flood maps with streets that news reports call waterlogged after heavy rain."""
 import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree

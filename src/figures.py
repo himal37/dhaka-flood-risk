@@ -66,7 +66,7 @@ def flood_map(areas, L):
     axes[1].set_title("New building, 2016-17 to 2022-23", fontsize=10.5, loc="left", y=0.98)
     fig.legend(handles=[Patch(color=WATER, label="Flood land"), Patch(color=RED, label="New building on flood land"), Patch(color=OTHER, label="New building elsewhere")],
                loc="lower center", bbox_to_anchor=(0.5, 0.03), ncol=3)
-    finish(fig, "Dhaka is building on land that used to hold water", "Flood land was under water in 5% or more of clear satellite views, without permanent water", "flood_map.png", top=0.91)
+    finish(fig, "Flood land and new building in Dhaka", "Flood land: under water in 5% or more of clear satellite views, excluding permanent water", "flood_map.png", top=0.91)
 
 
 def growth():
@@ -90,7 +90,7 @@ def growth():
     b.xaxis.set_major_formatter(lambda v, _: f"{v:.0f}%"), b.grid(axis="y", visible=False)
     b.set_title("Growth from 2016-17 to 2022-23, with four flood maps", fontsize=10.5, loc="left")
     b.legend(handles=[Line2D([], [], marker="o", ls="", color=RED, label="On flood land"), Line2D([], [], marker="o", ls="", color=MUTED, label="Elsewhere")], loc="lower right")
-    finish(fig, "Built-up area grows much faster on flood land, whichever flood map is used", "Flood land starts almost empty, so its growth rate is high. It took about a third of all new building", "growth.png", top=0.84,
+    finish(fig, "Growth of built-up area on flood land and elsewhere", "Flood land started almost empty, which raises its growth rate. It took about a third of all new building", "growth.png", top=0.84,
            note=NOTE + " Flood maps: also Google and Global Flood Database.")
 
 
@@ -112,7 +112,7 @@ def people():
     b.scatter(t.exposed_middle / 1e3, y, color=NAVY, s=40, zorder=3)
     b.set_yticks(y, t.thana), b.set(xlabel="Thousand people", xlim=(0, None)), b.grid(axis="y", visible=False)
     b.set_title("Top 12 thanas: middle and range of 12 estimates", fontsize=10.5, loc="left")
-    finish(fig, "Between 0.6 and 2.8 million people live on flood land", "The answer depends on the flood map and the map of people, but Badda comes first in the middle estimate", "people.png", top=0.86,
+    finish(fig, "Estimated population living on flood land", "Estimates range from 0.6 to 2.8 million, depending on the flood map and the population map", "people.png", top=0.86,
            note="People: 2022 census totals, spread with Kontur, Meta and building volume. Flood maps: JRC, Google and Global Flood Database.")
 
 
@@ -133,7 +133,7 @@ def tests():
         b.hlines(i, r.low, r.high, color=c, alpha=0.35, lw=5), b.scatter(r.auc, i, color=c, s=42, zorder=3)
     b.set_yticks(range(len(g)), g.feature.str.replace(" from the model", "\nfrom the model")), b.set(xlim=(0.25, 0.75), xlabel="AUC against other lived-in places"), b.grid(axis="y", visible=False)
     b.set_title("Finding 84 waterlogged places", fontsize=10.5, loc="left")
-    finish(fig, "The flood model works for lowland flooding but not for waterlogged streets", "Left of 0.5 on the right-hand chart means the feature points the wrong way", "tests.png", top=0.85,
+    finish(fig, "Model performance for lowland flooding and for waterlogged streets", "In the right-hand chart, values below 0.5 mean the feature points in the wrong direction", "tests.png", top=0.85,
            note="Waterlogged places: news reports and city lists, 2017 to 2026, located with OpenStreetMap names.")
 
 
@@ -155,7 +155,7 @@ def two_floods(areas):
     cb = fig.colorbar(m, ax=ax, shrink=0.45, pad=0.01, label="Flood score from the model")
     cb.outline.set_visible(False)
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color=RED, mec="white", ms=s, label=t) for s, t in ((5, "Waterlogged place, on a list only"), (10, "Named in eight of nine storms"))], loc="lower left", fontsize=8.5)
-    finish(fig, "Two different floods", "Lowland flooding is at the edges. Waterlogged streets in the news are in the dense middle", "two_floods.png", top=0.92,
+    finish(fig, "Flood score and waterlogged places", "Lowland flooding is at the edges of the city. Waterlogged streets in the news are in the dense centre", "two_floods.png", top=0.92,
            note="Waterlogged places: news reports and city lists, 2017 to 2026. News covers busy central roads more than poor outer areas.")
 
 

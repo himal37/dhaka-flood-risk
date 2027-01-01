@@ -1,17 +1,17 @@
 # Flood risk and new building in Dhaka
 
-Is Dhaka still building on land that floods, how many people live there, and does the flood map explain the streets that go under water after heavy rain? This project uses satellite water records, yearly building maps from 2016 to 2023, three maps of population, and 84 waterlogged places named in news reports and city lists.
+This project looks at how much new building in Dhaka stands on land that floods, how many people live on that land, and whether a flood map can explain which streets go under water after heavy rain. It uses satellite water records, yearly building maps from 2016 to 2023, three maps of population, and 84 waterlogged places named in news reports and city lists.
 
-Personal practice project using methods I learned in my MS courses at East West University: Regression Analysis, Machine Learning and spatial analysis.
+Personal practice project applying methods from MS coursework at East West University: Regression Analysis, Machine Learning and spatial analysis.
 
 ## Main findings
 
-1. **Building on flood land more than doubled in six years.** It went from 2.1 to 4.5 km², while building elsewhere grew by 9%.
-2. **Flooding does not seem to stop building.** Flood land is 33% of the land without buildings, and it took 33% of the new building. Land that was fully open filled up somewhat more slowly if it floods (3.0% against 4.9%).
-3. **Four thanas took 70% of it:** Badda, Turag, Hazaribagh and Mohammadpur.
-4. **Between 0.6 and 2.8 million people live on flood land,** 6% to 27% of the city. The range is wide because flood maps disagree. Badda has the most in the middle estimate, about 330,000.
-5. **Ground height does most of the work in finding flood land.** A rule with no model ("lower ground floods") scores 0.86. The best model scores 0.88.
-6. **The flood map does not explain waterlogged streets.** None of the 84 places is in the highest fifth of the flood score. River flooding and rain waterlogging need separate maps and separate plans.
+1. Built-up area on flood land rose from 2.1 to 4.5 km² in six years. Elsewhere it grew by 9%.
+2. Flood land makes up 33% of the land without buildings and took 33% of the new building, so there is little sign that flooding holds development back. Fully open land filled up a little more slowly where it floods (3.0% against 4.9%).
+3. About 70% of the new building on flood land is in Badda, Turag, Hazaribagh and Mohammadpur.
+4. An estimated 0.6 to 2.8 million people, 6% to 27% of the city, live on flood land. The range is wide because the flood maps disagree. Badda has the most in the middle estimate, about 330,000.
+5. Ground height alone identifies flood land almost as well as the best model (AUC 0.86 against 0.88).
+6. None of the 84 waterlogged places is in the highest fifth of the flood score. River flooding and waterlogging after rain are separate problems and would need separate maps.
 
 ![Flood land and new building](figures/flood_map.png)
 ![Growth on flood land](figures/growth.png)
@@ -40,7 +40,7 @@ Personal practice project using methods I learned in my MS courses at East West 
 | Random forest | 0.93 | 0.88 (0.84 to 0.91) | 0.86 |
 | Boosted trees | 0.92 | 0.88 (0.84 to 0.91) | 0.86 |
 
-A random forest that knows only the map position, and nothing about the land, scores 0.94 when random places are hidden and 0.84 when whole areas are hidden. This is why random tests make flood models look better than they are.
+A random forest that knows only the map position, and nothing about the land, scores 0.94 when random places are hidden and 0.84 when whole areas are hidden. Testing on random places therefore overstates how well a flood model works.
 
 **Finding the 84 waterlogged places**
 
@@ -50,7 +50,7 @@ A random forest that knows only the map position, and nothing about the land, sc
 | Places where people live | 0.22 | 0.61 |
 | Places where people live, at the same distance from the centre | 0.36 | 0.61 |
 
-Below 0.5 means it points the wrong way.
+A value below 0.5 means the measure points in the wrong direction.
 
 All thanas are in [thanas.csv](results/thanas.csv).
 
@@ -73,7 +73,7 @@ All thanas are in [thanas.csv](results/thanas.csv).
 | Step | Method |
 |---|---|
 | Flood land | Under water in 5% or more of clear Landsat views, without permanent water (75% or more). Every result repeated with three other maps |
-| Building change | Two-year averages at each end, because single years wobble |
+| Building change | Two-year averages at each end, because single years vary |
 | People | Three population maps, each scaled to the 2022 census and placed by building volume, times four flood maps: 12 estimates |
 | Ground height | Low values near each cell, to take out most roofs |
 | Flood model | 80 m cells. Only open cells are used, because a satellite cannot see water between buildings |
@@ -82,22 +82,22 @@ All thanas are in [thanas.csv](results/thanas.csv).
 
 ## Limits
 
-- **Flood land is a record of the past.** Some of it has since been filled with sand and may no longer flood. Filling can also push water onto neighbours, which this project does not measure.
-- **Satellites miss floods in dense areas and under monsoon cloud.** "No flood on record" does not mean dry.
-- **Building maps are estimates.** The building figure is the map's confidence added up, not a survey. It falls in 2022, which is likely an error in the map.
-- **The height data includes roofs.** The correction is rough, so dense areas may look higher than they are. This could hide some low streets and makes the waterlogging test less fair to height.
-- **Drains, pumps, canals in use and embankments are missing,** because no open map of them was found. They probably matter most for waterlogging.
-- **News favours busy central roads.** Poor outer areas are under-reported, so the list is not complete. Place names came from summaries of the articles, and only two articles were checked directly.
-- **Slum residents are likely undercounted** by all three population maps.
-- This is a study of relative risk. It cannot give flood depth or the risk to a single plot.
+- Flood land is based on past records. Some of it has since been filled with sand and may no longer flood. Filling can also push water onto neighbours, which this project does not measure.
+- Satellites miss floods in dense areas and under monsoon cloud, so places with no flood on record may still flood.
+- Built-up area is estimated by adding up the confidence values of the building map. It falls in 2022, which is probably an error in the map.
+- The height data includes roofs and the correction is rough, so dense areas may appear higher than they are. This could hide some low streets and weaken height as a predictor in the waterlogging test.
+- No open map of drains, pumps, working canals or embankments was found, although these probably matter most for waterlogging.
+- News reports cover busy central roads more than poor outer areas, so the list is incomplete. Place names came from summaries of the articles, and only two articles were checked directly.
+- All three population maps probably undercount slum residents.
+- The results show relative risk only. They do not give flood depth or the risk to a single plot.
 
 ## Notebooks
 
-| Notebook | Question |
+| Notebook | Topic |
 |---|---|
-| [1. Building and people](notebooks/01_building_and_people.ipynb) | Who is moving onto flood land? |
-| [2. Flood model](notebooks/02_flood_model.ipynb) | Can land features show which places flood? |
-| [3. Waterlogging](notebooks/03_waterlogging.ipynb) | Does the flood map explain waterlogged streets? |
+| [1. Building and people](notebooks/01_building_and_people.ipynb) | Building and population on flood land |
+| [2. Flood model](notebooks/02_flood_model.ipynb) | Predicting flood land from height and distance to water |
+| [3. Waterlogging](notebooks/03_waterlogging.ipynb) | Comparing the flood map with waterlogged streets |
 
 The statistical methods follow *An Introduction to Statistical Learning with Python* (James and others, 2023).
 
