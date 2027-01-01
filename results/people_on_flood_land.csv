@@ -1,0 +1,13 @@
+people_map,flood_land,people,share
+buildings,landsat_5,683183.8493,0.0665
+buildings,landsat_1,893077.4025,0.0869
+buildings,google,1792563.4855,0.1744
+buildings,modis,1953661.747,0.1901
+kontur,landsat_5,1005842.8693,0.0979
+kontur,landsat_1,1344091.4916,0.1308
+kontur,google,2772749.5299,0.2698
+kontur,modis,2473002.7497,0.2406
+meta,landsat_5,633722.4315,0.0617
+meta,landsat_1,944535.2389,0.0919
+meta,google,2088404.4588,0.2032
+meta,modis,1976971.4856,0.1923

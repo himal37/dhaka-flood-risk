@@ -1,0 +1,28 @@
+compared_with,feature,auc,low,high,named_middle,other_middle
+anywhere,Lower ground,0.116,0.09,0.139,11.599,5.533
+anywhere,Lower than land within 1 km,0.346,0.287,0.41,0.938,-0.004
+anywhere,Deeper hollow,0.464,0.406,0.525,0.011,0.019
+anywhere,Closer to a canal or drain,0.413,0.346,0.468,751.488,485.084
+anywhere,Closer to a river,0.315,0.28,0.358,2447.158,1317.514
+anywhere,More land wet in satellite views,0.215,0.191,0.244,0.0,0.115
+anywhere,Flooded in 2004 or 2007,0.382,0.34,0.43,0.0,0.121
+anywhere,More built up,0.795,0.762,0.826,0.377,0.179
+anywhere,Higher flood score from the model,0.134,0.11,0.165,0.01,0.239
+where people live,Lower ground,0.213,0.179,0.256,11.599,7.966
+where people live,Lower than land within 1 km,0.44,0.38,0.498,0.938,0.415
+where people live,Deeper hollow,0.524,0.469,0.58,0.011,0.007
+where people live,Closer to a canal or drain,0.371,0.306,0.442,751.488,430.969
+where people live,Closer to a river,0.324,0.278,0.372,2447.158,1486.063
+where people live,More land wet in satellite views,0.339,0.301,0.377,0.0,0.007
+where people live,Flooded in 2004 or 2007,0.491,0.442,0.543,0.0,0.0
+where people live,More built up,0.613,0.554,0.67,0.377,0.345
+where people live,Higher flood score from the model,0.219,0.183,0.253,0.01,0.068
+"where people live, same distance from centre",Lower ground,0.339,0.29,0.402,11.599,10.155
+"where people live, same distance from centre",Lower than land within 1 km,0.446,0.4,0.507,0.938,0.486
+"where people live, same distance from centre",Deeper hollow,0.46,0.391,0.515,0.011,0.023
+"where people live, same distance from centre",Closer to a canal or drain,0.503,0.436,0.563,751.488,679.066
+"where people live, same distance from centre",Closer to a river,0.359,0.298,0.41,2447.158,1804.996
+"where people live, same distance from centre",More land wet in satellite views,0.419,0.371,0.467,0.0,0.0
+"where people live, same distance from centre",Flooded in 2004 or 2007,0.538,0.489,0.593,0.0,0.0
+"where people live, same distance from centre",More built up,0.613,0.553,0.671,0.377,0.344
+"where people live, same distance from centre",Higher flood score from the model,0.364,0.312,0.415,0.01,0.017
